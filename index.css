@@ -25,6 +25,17 @@ body {
   color: var(--color-primary);
 }
 
+/* Headings */
+h1,
+h2,
+h3 {
+  color: var(--color-primary);
+}
+
+header h1 {
+  color: var(--color-surface);
+}
+
 /* Header */
 header {
   display: flex;
@@ -107,6 +118,10 @@ main {
     box-shadow 0.2s ease;
 }
 
+.habit-card strong {
+  color: var(--color-accent);
+}
+
 .habit-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 16px rgb(11 31 58 / 12%);
@@ -127,6 +142,11 @@ main {
 
 .button:hover {
   background-color: #0f9f92;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 /* Footer */
