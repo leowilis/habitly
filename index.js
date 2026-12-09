@@ -36,7 +36,6 @@ const habits = [
 const habitGrid = document.getElementById('habit-grid');
 const doneToday = document.getElementById('done-today');
 
-
 function createHabitCard(habit) {
   return `
     <article class="habit-card">
@@ -48,11 +47,6 @@ function createHabitCard(habit) {
 }
 
 function renderHabits() {
-  habitGrid.innerHTML = habits.map(createHabitCard).join('');
-}
-renderHabits();
-
-function renderHabits() {
   if (habits.length === 0) {
     habitGrid.innerHTML = `
     <div>No habits yet</div>
@@ -62,3 +56,4 @@ function renderHabits() {
     habitGrid.innerHTML = habits.map(createHabitCard).join('');
   }
 }
+renderHabits();
