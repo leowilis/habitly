@@ -3,7 +3,7 @@ const availableEmojis = ['📚', '🏋️', '🧘', '💧', '💻', '🎨', '�
 let selectedEmoji = availableEmojis[0];
 
 // Initial habit data.
-const habits = [
+let habits = [
   {
     id: 1,
     name: 'Reading',
@@ -57,15 +57,27 @@ function escapeHTML(value) {
   return value.replace(/[&<>"']/g, (character) => entities[character]);
 }
 
+// Returns today's date in YYYY-MM-DD format.
+function getTodayDate() {
+  return new Date().toLocaleDateString('en-CA');
+}
+
 // Creates the HTML for a single habit card.
 function createHabitCard(habit) {
+  const today = getTodayDate();
+  const isCompleted = habit.completedDates.includes(today);
+
   return `
     <article class="habit-card">
       <span aria-hidden="true">${habit.emoji}</span>
       <h3>${escapeHTML(habit.name)}</h3>
 
-      <button type="button" class="button complete-button">
-        Complete
+      <button
+        type="button"
+        class="button complete-button ${isCompleted ? 'completed' : ''}"
+        data-id="${habit.id}"
+      >
+        ${isCompleted ? 'Completed' : 'Complete'}
       </button>
 
       <button
@@ -77,19 +89,6 @@ function createHabitCard(habit) {
       </button>
     </article>
   `;
-}
-
-// Renders all habit cards or the empty state.
-function renderHabits() {
-  if (habits.length === 0) {
-    habitGrid.innerHTML = `
-      <div>No habits yet</div>
-      <p>Add your first habit to start building a better routine.</p>
-    `;
-    return;
-  }
-
-  habitGrid.innerHTML = habits.map(createHabitCard).join('');
 }
 
 // Renders the available emoji options.
@@ -109,6 +108,7 @@ function renderEmojiPicker() {
     })
     .join('');
 }
+loadHabits();
 renderHabits();
 renderEmojiPicker();
 
@@ -150,6 +150,7 @@ habitForm.addEventListener('submit', (event) => {
   };
 
   habits.push(newHabit);
+  saveHabits();
   renderHabits();
 
   habitNameInput.value = '';
@@ -169,5 +170,93 @@ habitGrid.addEventListener('click', (event) => {
   if (!shouldDelete) return;
 
   habits.splice(habitIndex, 1);
+  saveHabits();
   renderHabits();
 });
+
+habitGrid.addEventListener('click', (event) => {
+  const button = event.target.closest('.complete-button');
+  if (!button) return;
+
+  const habitId = Number(button.dataset.id);
+  const habitIndex = habits.findIndex((habit) => habit.id === habitId);
+  const today = getTodayDate();
+  if (habitIndex === -1) return;
+
+  const completedIndex = habits[habitIndex].completedDates.indexOf(today);
+
+  if (completedIndex !== -1) {
+    habits[habitIndex].completedDates.splice(completedIndex, 1);
+  } else {
+    habits[habitIndex].completedDates.push(today);
+  }
+  saveHabits();
+  renderHabits();
+});
+
+// Updates the count of habits completed today.
+function updateSummary() {
+  const today = getTodayDate();
+
+  const completedHabits = habits.filter((habit) =>
+    habit.completedDates.includes(today),
+  );
+
+  const completedCount = completedHabits.length;
+  const totalCount = habits.length;
+  doneToday.textContent = `${completedCount}/${totalCount}`;
+}
+
+// Renders all habit cards or the empty state.
+function renderHabits() {
+  if (habits.length === 0) {
+    habitGrid.innerHTML = `
+      <div>No habits yet</div>
+      <p>Add your first habit to start building a better routine.</p>
+    `;
+
+    updateSummary();
+    return;
+  }
+
+  habitGrid.innerHTML = habits.map(createHabitCard).join('');
+  updateSummary();
+}
+
+// Saves habits to localStorage.
+function saveHabits() {
+  try {
+    localStorage.setItem('habits', JSON.stringify(habits));
+  } catch (error) {
+    console.error('Failed to save habits:', error);
+  }
+}
+
+// Loads habits from localStorage.
+function loadHabits() {
+  try {
+    const savedHabits = localStorage.getItem('habits');
+
+    if (!savedHabits) return;
+
+    const parsedHabits = JSON.parse(savedHabits);
+
+    const isValidHabits =
+      Array.isArray(parsedHabits) &&
+      parsedHabits.every(
+        (habit) =>
+          habit &&
+          typeof habit.id === 'number' &&
+          typeof habit.name === 'string' &&
+          typeof habit.emoji === 'string' &&
+          Array.isArray(habit.completedDates) &&
+          habit.completedDates.every((date) => typeof date === 'string'),
+      );
+
+    if (isValidHabits) {
+      habits = parsedHabits;
+    }
+  } catch (error) {
+    console.error('Failed to load habits:', error);
+  }
+}
