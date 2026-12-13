@@ -2,6 +2,44 @@
 const availableEmojis = ['📚', '🏋️', '🧘', '💧', '💻', '🎨', '🎯', '🌱'];
 let selectedEmoji = availableEmojis[0];
 
+const fallbackQuotes = [
+  {
+    quote: 'Small steps every day lead to big changes.',
+    author: 'Habitly',
+  },
+  {
+    quote: 'Consistency is more important than perfection.',
+    author: 'Habitly',
+  },
+  {
+    quote: 'Your future is built by what you do today.',
+    author: 'Habitly',
+  },
+];
+
+async function fetchDailyQuote() {
+  try {
+    const response = await fetch('https://dummyjson.com/quotes/random');
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    quoteText.textContent = data.quote;
+    quoteAuthor.textContent = data.author;
+  } catch (error) {
+    console.error('Failed to fetch daily quote:', error);
+
+    const randomIndex = Math.floor(Math.random() * fallbackQuotes.length);
+    const fallbackQuote = fallbackQuotes[randomIndex];
+
+    quoteText.textContent = fallbackQuote.quote;
+    quoteAuthor.textContent = fallbackQuote.author;
+  }
+}
+
 // Initial habit data.
 let habits = [
   {
@@ -39,6 +77,8 @@ let habits = [
 // DOM elements.
 const habitGrid = document.getElementById('habit-grid');
 const doneToday = document.getElementById('done-today');
+const quoteText = document.getElementById('quote-text');
+const quoteAuthor = document.getElementById('quote-author');
 const emojiPicker = document.getElementById('emoji-picker');
 const habitForm = document.getElementById('habit-form');
 const habitNameInput = document.getElementById('habit-name');
@@ -111,6 +151,7 @@ function renderEmojiPicker() {
 loadHabits();
 renderHabits();
 renderEmojiPicker();
+fetchDailyQuote();
 
 // Handle emoji selection.
 emojiPicker.addEventListener('click', (event) => {
