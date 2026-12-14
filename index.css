@@ -1,4 +1,3 @@
-
 :root {
   /* Colors */
   --color-primary: #0b1f3a;
@@ -12,6 +11,7 @@
   --color-placeholder: #94a3b8;
   --color-border: #cbd5e1;
   --color-error: #dc2626;
+  --color-error-hover: #b91c1c;
 
   /* Spacing */
   --spacing-1: 8px;
@@ -116,8 +116,8 @@ main {
 }
 
 #habit-name {
-  width: 100%;
   box-sizing: border-box;
+  width: 100%;
   padding: var(--size-input-padding) var(--spacing-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-button);
@@ -223,6 +223,33 @@ main {
   font-size: var(--font-size-base);
 }
 
+/* Delete Button */
+.delete-button {
+  min-height: var(--size-control);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-button);
+  background-color: var(--color-error);
+  color: var(--color-surface);
+  font: inherit;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.delete-button:hover {
+  border-color: var(--color-error);
+  background-color: var(--color-error-hover);
+}
+
+.delete-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 /* Summary cards */
 .summary dl {
   display: grid;
@@ -324,23 +351,54 @@ footer {
   color: var(--color-font);
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .habit-card,
-  .button,
-  .emoji-option,
-  #habit-name {
-    transition: none;
+/* Tablet: 601px - 1023px */
+@media (min-width: 601px) and (max-width: 1023px) {
+  header {
+    padding-inline: var(--spacing-3);
   }
 
-  .habit-card:hover,
-  .emoji-option:hover,
-  .button:active {
-    transform: none;
+  main {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--spacing-3);
+  }
+
+  .habit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-2);
+  }
+
+  #habit-form {
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 
-/* Mobile responsive */
+/* Desktop: 1024px and above */
+@media (min-width: 1024px) {
+  header {
+    padding-inline: max(var(--spacing-4), calc((100% - 1200px) / 2));
+  }
+
+  main {
+    box-sizing: border-box;
+    width: min(calc(100% - 64px), 1200px);
+    margin-inline: auto;
+    padding: var(--spacing-4) 0;
+  }
+
+  #habit-form {
+    box-sizing: border-box;
+    width: min(100%, 1200px);
+  }
+
+  .habit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-3);
+  }
+}
+
+/* Mobile: 600px and below */
 @media (max-width: 600px) {
   header {
     flex-direction: column;
@@ -365,5 +423,22 @@ footer {
 
   main {
     padding: var(--spacing-2);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .habit-card,
+  .button,
+  .delete-button,
+  .emoji-option,
+  #habit-name {
+    transition: none;
+  }
+
+  .habit-card:hover,
+  .emoji-option:hover,
+  .button:active {
+    transform: none;
   }
 }
