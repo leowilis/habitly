@@ -102,15 +102,46 @@ function getTodayDate() {
   return new Date().toLocaleDateString('en-CA');
 }
 
+// Returns a date from a specified number of days ago.
+function getDateDaysAgo(days) {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date.toLocaleDateString('en-CA');
+}
+
+// Calculates the current consecutive completion days for a habit.
+function calculateStreak(habit) {
+  const completedDates = habit.completedDates;
+  const today = getTodayDate();
+  const yesterday = getDateDaysAgo(1);
+
+  let currentStreak = 0;
+  let checkDate = completedDates.includes(today) ? today : yesterday;
+
+  while (completedDates.includes(checkDate)) {
+    currentStreak++;
+
+    const previousDay = new Date(`${checkDate}T00:00:00`);
+    previousDay.setDate(previousDay.getDate() - 1);
+    checkDate = previousDay.toLocaleDateString('en-CA');
+  }
+  return currentStreak;
+}
+
 // Creates the HTML for a single habit card.
 function createHabitCard(habit) {
   const today = getTodayDate();
   const isCompleted = habit.completedDates.includes(today);
+  const streak = calculateStreak(habit);
 
   return `
     <article class="habit-card">
       <span aria-hidden="true">${habit.emoji}</span>
       <h3>${escapeHTML(habit.name)}</h3>
+
+      <p class="habit-streak">
+      ${streak} day streak
+      </p>
 
       <button
         type="button"

@@ -344,6 +344,12 @@ main {
   box-shadow: var(--shadow-card-hover);
 }
 
+.habit-streak {
+  color: var(--color-accent);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
 /* Footer */
 footer {
   padding: var(--spacing-3) var(--spacing-4);
