@@ -74,6 +74,9 @@ let habits = [
   },
 ];
 
+// Tracks the currently selected habit filter.
+let activeFilter = 'all';
+
 // DOM elements.
 const habitGrid = document.getElementById('habit-grid');
 const doneToday = document.getElementById('done-today');
@@ -83,6 +86,7 @@ const emojiPicker = document.getElementById('emoji-picker');
 const habitForm = document.getElementById('habit-form');
 const habitNameInput = document.getElementById('habit-name');
 const formError = document.getElementById('form-error');
+const habitFilters = document.querySelector('.habit-filters');
 
 // Escapes HTML characters in user-provided text.
 function escapeHTML(value) {
@@ -126,6 +130,41 @@ function calculateStreak(habit) {
     checkDate = previousDay.toLocaleDateString('en-CA');
   }
   return currentStreak;
+}
+
+// Returns habits based on the currently selected filter.
+function getFilteredHabits() {
+  const today = getTodayDate();
+
+  switch (activeFilter) {
+    case 'all':
+      return habits;
+
+    case 'done':
+      return habits.filter((habit) => {
+        return habit.completedDates.includes(today);
+      });
+
+    case 'pending':
+      return habits.filter((habit) => {
+        return !habit.completedDates.includes(today);
+      });
+
+    default:
+      return habits;
+  }
+}
+
+// Updates the active state of habit filter buttons.
+function updateFilterButtons() {
+  const buttons = habitFilters.querySelectorAll('.filter-button');
+
+  buttons.forEach((button) => {
+    const isActive = button.dataset.filter === activeFilter;
+
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', isActive);
+  });
 }
 
 // Creates the HTML for a single habit card.
@@ -180,6 +219,7 @@ function renderEmojiPicker() {
     .join('');
 }
 loadHabits();
+updateFilterButtons();
 renderHabits();
 renderEmojiPicker();
 fetchDailyQuote();
@@ -192,6 +232,17 @@ emojiPicker.addEventListener('click', (event) => {
 
   selectedEmoji = button.dataset.emoji;
   renderEmojiPicker();
+});
+
+// Handle habit filter selection.
+habitFilters.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-button');
+
+  if (!button) return;
+
+  activeFilter = button.dataset.filter;
+  updateFilterButtons();
+  renderHabits();
 });
 
 // Handle adding a new habit.
@@ -290,8 +341,16 @@ function renderHabits() {
     updateSummary();
     return;
   }
+  const filteredHabits = getFilteredHabits();
 
-  habitGrid.innerHTML = habits.map(createHabitCard).join('');
+  if (filteredHabits.length === 0) {
+    habitGrid.innerHTML = '<p>No habits match this filter.</p>';
+
+    updateSummary();
+    return;
+  }
+
+  habitGrid.innerHTML = filteredHabits.map(createHabitCard).join('');
   updateSummary();
 }
 

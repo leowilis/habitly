@@ -70,15 +70,41 @@
             </p>
           </blockquote>
 
-          <figcaption>
-            - <cite id="quote-author">Please wait</cite>
-          </figcaption>
+          <figcaption>- <cite id="quote-author">Please wait</cite></figcaption>
         </figure>
       </section>
 
       <!-- Habits Section -->
       <section class="habits" aria-labelledby="habits-heading">
         <h2 id="habits-heading">Habits</h2>
+        <div class="habit-filters" role="group" aria-label="Filter habits">
+          <button
+            type="button"
+            class="filter-button active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="done"
+            aria-pressed="false"
+          >
+            Done Today
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="pending"
+            aria-pressed="false"
+          >
+            Pending
+          </button>
+        </div>
         <form id="habit-form" novalidate>
           <label for="habit-name">Habit name</label>
           <input
