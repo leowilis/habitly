@@ -90,6 +90,7 @@ main {
 
 /* Section layout */
 .summary,
+.weekly-insights,
 .daily-quote,
 .habits {
   display: flex;
@@ -277,6 +278,49 @@ main {
   color: var(--color-primary);
   font-size: var(--font-size-stat);
   font-weight: 700;
+}
+
+/* Weekly Insights Chart */
+.weekly-chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  min-height: 180px;
+}
+
+.chart-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: 180px;
+  min-width: 0;
+}
+
+.chart-count,
+.chart-label {
+  color: var(--color-font);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.chart-bar-track {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background-color: var(--color-background);
+}
+
+.chart-bar-fill {
+  width: 100%;
+  border-radius: var(--radius-button);
+  background-color: var(--color-accent);
+  transition: height var(--transition-base);
 }
 
 /* Daily quote card */
@@ -479,7 +523,8 @@ footer {
   .button,
   .delete-button,
   .emoji-option,
-  #habit-name {
+  #habit-name,
+  .chart-bar-fill {
     transition: none;
   }
 

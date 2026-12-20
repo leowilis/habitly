@@ -87,6 +87,9 @@ const habitForm = document.getElementById('habit-form');
 const habitNameInput = document.getElementById('habit-name');
 const formError = document.getElementById('form-error');
 const habitFilters = document.querySelector('.habit-filters');
+const bestStreak = document.getElementById('best-streak');
+const weeklyCompletion = document.getElementById('weekly-completion');
+const weeklyChart = document.getElementById('weekly-chart');
 
 // Escapes HTML characters in user-provided text.
 function escapeHTML(value) {
@@ -113,6 +116,80 @@ function getDateDaysAgo(days) {
   return date.toLocaleDateString('en-CA');
 }
 
+// Returns completion data for the last seven days.
+function getLastSevenDays() {
+  const days = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const dateString = date.toLocaleDateString('en-CA');
+
+    const completedCount = habits.filter((habit) =>
+      habit.completedDates.includes(dateString),
+    ).length;
+
+    days.push({
+      date: dateString,
+      label: date.toLocaleDateString('en-US', {
+        weekday: 'short',
+      }),
+      count: completedCount,
+    });
+  }
+
+  return days;
+}
+
+// Calculates the completion rate for the last seven days.
+function calculateWeeklyCompletion() {
+  if (habits.length === 0) return 0;
+
+  const days = getLastSevenDays();
+
+  const totalCompletions = days.reduce((total, day) => {
+    return total + day.count;
+  }, 0);
+
+  const totalPossibleCompletions = habits.length * 7;
+
+  return Math.round((totalCompletions / totalPossibleCompletions) * 100);
+}
+
+// Renders the weekly completion chart.
+function renderWeeklyChart() {
+  weeklyChart.setAttribute('role', 'img');
+  weeklyChart.setAttribute(
+    'aria-label',
+    'Weekly completion chart showing completed habits for the last seven days.',
+  );
+
+  const days = getLastSevenDays();
+  const maxCompletion = Math.max(...days.map((day) => day.count), 1);
+
+  weeklyChart.innerHTML = days
+    .map((day) => {
+      const barHeight = (day.count / maxCompletion) * 100;
+
+      return `
+        <div class="chart-bar">
+          <span class="chart-count">${day.count}</span>
+
+          <div class="chart-bar-track">
+            <div
+              class="chart-bar-fill"
+              style="height: ${barHeight}%"
+            ></div>
+          </div>
+
+          <span class="chart-label">${day.label}</span>
+        </div>
+      `;
+    })
+    .join('');
+}
+
 // Calculates the current consecutive completion days for a habit.
 function calculateStreak(habit) {
   const completedDates = habit.completedDates;
@@ -129,7 +206,39 @@ function calculateStreak(habit) {
     previousDay.setDate(previousDay.getDate() - 1);
     checkDate = previousDay.toLocaleDateString('en-CA');
   }
+
   return currentStreak;
+}
+
+// Calculates the longest consecutive completion streak for a habit.
+function calculateBestStreak(habit) {
+  const completedDates = [...new Set(habit.completedDates)].sort();
+
+  let currentStreak = 0;
+  let bestStreak = 0;
+  let previousDate = null;
+
+  completedDates.forEach((completedDate) => {
+    const date = new Date(`${completedDate}T00:00:00`);
+
+    if (previousDate) {
+      const expectedNextDate = new Date(previousDate);
+      expectedNextDate.setDate(expectedNextDate.getDate() + 1);
+
+      if (date.getTime() === expectedNextDate.getTime()) {
+        currentStreak++;
+      } else {
+        currentStreak = 1;
+      }
+    } else {
+      currentStreak = 1;
+    }
+
+    bestStreak = Math.max(bestStreak, currentStreak);
+    previousDate = date;
+  });
+
+  return bestStreak;
 }
 
 // Returns habits based on the currently selected filter.
@@ -317,7 +426,7 @@ habitGrid.addEventListener('click', (event) => {
   renderHabits();
 });
 
-// Updates the count of habits completed today.
+// Updates the summary statistics.
 function updateSummary() {
   const today = getTodayDate();
 
@@ -327,7 +436,16 @@ function updateSummary() {
 
   const completedCount = completedHabits.length;
   const totalCount = habits.length;
+  const bestStreakCount = Math.max(...habits.map(calculateBestStreak), 0);
+  const weeklyCompletionRate = calculateWeeklyCompletion();
+
   doneToday.textContent = `${completedCount}/${totalCount}`;
+  bestStreak.textContent = `${bestStreakCount} ${
+    bestStreakCount === 1 ? 'day' : 'days'
+  }`;
+  weeklyCompletion.textContent = `${weeklyCompletionRate}%`;
+
+  renderWeeklyChart();
 }
 
 // Renders all habit cards or the empty state.
