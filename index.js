@@ -90,6 +90,47 @@ const habitFilters = document.querySelector('.habit-filters');
 const bestStreak = document.getElementById('best-streak');
 const weeklyCompletion = document.getElementById('weekly-completion');
 const weeklyChart = document.getElementById('weekly-chart');
+const themeToggle = document.getElementById('theme-toggle');
+
+// Theme configuration.
+const THEME_STORAGE_KEY = 'habitly-theme';
+
+// Applies the selected theme to the document.
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', 'Dark mode');
+}
+
+// Loads the saved theme preference.
+function loadTheme() {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+    return savedTheme === 'dark' ? 'dark' : 'light';
+  } catch (error) {
+    console.error('Failed to load theme preference:', error);
+    return 'light';
+  }
+}
+
+// Saves the selected theme preference.
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch (error) {
+    console.error('Failed to save theme preference:', error);
+  }
+}
+
+// Initializes the theme when the application loads.
+function initializeTheme() {
+  const savedTheme = loadTheme();
+
+  applyTheme(savedTheme);
+}
 
 // Escapes HTML characters in user-provided text.
 function escapeHTML(value) {
@@ -327,11 +368,21 @@ function renderEmojiPicker() {
     })
     .join('');
 }
+initializeTheme();
 loadHabits();
 updateFilterButtons();
 renderHabits();
 renderEmojiPicker();
 fetchDailyQuote();
+
+// Handle theme toggle.
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.documentElement.dataset.theme;
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+  applyTheme(newTheme);
+  saveTheme(newTheme);
+});
 
 // Handle emoji selection.
 emojiPicker.addEventListener('click', (event) => {

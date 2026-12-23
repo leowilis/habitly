@@ -1,17 +1,30 @@
 :root {
-  /* Colors */
+  /* Brand */
   --color-primary: #0b1f3a;
   --color-accent: #14b8a6;
   --color-accent-hover: #0f9f92;
   --color-accent-light: #ccfbf1;
   --color-accent-subtle: #f0fdfa;
+
+  /* Background */
   --color-background: #f8fafc;
   --color-surface: #ffffff;
+
+  /* Text */
+  --color-text-primary: #0b1f3a;
   --color-font: #64748b;
   --color-placeholder: #94a3b8;
+  --color-header-text: #ffffff;
+  --color-on-accent: #ffffff;
+
+  /* Border and status */
   --color-border: #cbd5e1;
+  --color-on-error: #ffffff;
   --color-error: #dc2626;
   --color-error-hover: #b91c1c;
+
+  /* Interaction */
+  --color-focus: #0b1f3a;
 
   /* Spacing */
   --spacing-1: 8px;
@@ -45,23 +58,55 @@
   --transition-base: 0.2s ease;
 }
 
+/* Dark Theme */
+[data-theme='dark'] {
+  /* Brand */
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #14b8a6;
+  --color-accent-light: #134e4a;
+  --color-accent-subtle: #1e3a3a;
+  --color-on-accent: #0f172a;
+
+  /* Background */
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+
+  /* Text */
+  --color-text-primary: #f1f5f9;
+  --color-font: #cbd5e1;
+  --color-placeholder: #94a3b8;
+
+  /* Border and status */
+  --color-border: #475569;
+
+  /* Interaction */
+  --color-focus: #5eead4;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgb(0 0 0 / 20%);
+  --shadow-card-hover: 0 6px 16px rgb(0 0 0 / 30%);
+  --shadow-form: 0 2px 8px rgb(0 0 0 / 20%);
+  --shadow-accent: 0 0 0 2px rgb(45 212 191 / 20%);
+  --shadow-focus: 0 0 0 3px rgb(45 212 191 / 20%);
+}
+
 /* Base */
 body {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--color-background);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 /* Headings */
 h1,
 h2,
 h3 {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 header h1 {
-  color: var(--color-surface);
+  color: var(--color-header-text);
 }
 
 /* Header */
@@ -71,13 +116,52 @@ header {
   align-items: center;
   padding: var(--spacing-2) var(--spacing-4);
   background-color: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-header-text);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-header-text);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.theme-toggle:hover {
+  border-color: rgb(255 255 255 / 60%);
+  background-color: rgb(255 255 255 / 10%);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* Main layout */
@@ -111,7 +195,7 @@ main {
 }
 
 #habit-form label {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-base);
   font-weight: 600;
 }
@@ -123,7 +207,7 @@ main {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-button);
   background-color: var(--color-surface);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font: inherit;
   transition:
     border-color var(--transition-base),
@@ -178,7 +262,7 @@ main {
 }
 
 .emoji-option:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -196,7 +280,7 @@ main {
   border: none;
   border-radius: var(--radius-button);
   background-color: var(--color-accent);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -214,7 +298,7 @@ main {
 }
 
 .button:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -231,7 +315,7 @@ main {
   border: 1px solid var(--color-error);
   border-radius: var(--radius-button);
   background-color: var(--color-error);
-  color: var(--color-surface);
+  color: var(--color-on-error);
   font: inherit;
   font-size: var(--font-size-base);
   font-weight: 600;
@@ -247,7 +331,7 @@ main {
 }
 
 .delete-button:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -275,7 +359,7 @@ main {
 
 .summary dd {
   margin: var(--spacing-1) 0 0;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-stat);
   font-weight: 700;
 }
@@ -342,7 +426,7 @@ main {
 
 #quote-text {
   margin: 0;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-quote);
   font-weight: 400;
   line-height: 1.6;
@@ -392,17 +476,17 @@ main {
 .filter-button:hover {
   border-color: var(--color-accent);
   background-color: var(--color-accent-subtle);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 .filter-button.active {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .filter-button:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -492,10 +576,17 @@ footer {
 /* Mobile: 600px and below */
 @media (max-width: 600px) {
   header {
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     gap: var(--spacing-1);
-    padding: var(--spacing-3) var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-2);
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
   }
 
   .brand h1 {
@@ -508,7 +599,19 @@ footer {
     height: 32px;
   }
 
+  .header-actions {
+    display: contents;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
   header time {
+    grid-column: 1 / -1;
+    grid-row: 2;
     font-size: var(--font-size-base);
   }
 
@@ -524,13 +627,15 @@ footer {
   .delete-button,
   .emoji-option,
   #habit-name,
-  .chart-bar-fill {
+  .chart-bar-fill,
+  .theme-toggle {
     transition: none;
   }
 
   .habit-card:hover,
   .emoji-option:hover,
-  .button:active {
+  .button:active,
+  .theme-toggle:active {
     transform: none;
   }
 }
