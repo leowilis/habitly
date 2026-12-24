@@ -96,6 +96,9 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--color-background);
   color: var(--color-text-primary);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
 }
 
 /* Headings */
@@ -192,6 +195,10 @@ main {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-form);
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 #habit-form label {
@@ -210,7 +217,9 @@ main {
   color: var(--color-text-primary);
   font: inherit;
   transition:
+    background-color var(--transition-base),
     border-color var(--transition-base),
+    color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
@@ -246,6 +255,8 @@ main {
   transition:
     background-color var(--transition-base),
     border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
     transform var(--transition-base);
 }
 
@@ -286,6 +297,7 @@ main {
   cursor: pointer;
   transition:
     background-color var(--transition-base),
+    color var(--transition-base),
     transform var(--transition-base);
 }
 
@@ -322,12 +334,18 @@ main {
   cursor: pointer;
   transition:
     background-color var(--transition-base),
-    border-color var(--transition-base);
+    border-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
 }
 
 .delete-button:hover {
-  border-color: var(--color-error);
+  border-color: var(--color-error-hover);
   background-color: var(--color-error-hover);
+}
+
+.delete-button:active {
+  transform: scale(0.98);
 }
 
 .delete-button:focus-visible {
@@ -349,6 +367,9 @@ main {
   background-color: var(--color-surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .summary dt {
@@ -398,6 +419,7 @@ main {
   overflow: hidden;
   border-radius: var(--radius-button);
   background-color: var(--color-background);
+  transition: background-color var(--transition-base);
 }
 
 .chart-bar-fill {
@@ -418,6 +440,10 @@ main {
   border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .daily-quote blockquote {
@@ -500,6 +526,8 @@ main {
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
     transform var(--transition-base),
     box-shadow var(--transition-base);
 }
@@ -519,11 +547,25 @@ main {
   font-weight: 600;
 }
 
+h2,
+h3,
+.summary dt,
+.summary dd,
+.chart-count,
+.chart-label,
+#quote-text,
+.daily-quote figcaption,
+.habit-card strong,
+.habit-streak {
+  transition: color var(--transition-base);
+}
+
 /* Footer */
 footer {
   padding: var(--spacing-3) var(--spacing-4);
   text-align: center;
   color: var(--color-font);
+  transition: color var(--transition-base);
 }
 
 /* Tablet: 601px - 1023px */
@@ -622,19 +664,35 @@ footer {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  body,
+  #habit-form,
+  #habit-name,
+  .summary dl > div,
+  .summary dt,
+  .summary dd,
+  .chart-count,
+  .chart-label,
+  .chart-bar-track,
+  .chart-bar-fill,
+  .daily-quote figure,
+  #quote-text,
+  .daily-quote figcaption,
   .habit-card,
+  .habit-card strong,
+  .habit-streak,
   .button,
   .delete-button,
   .emoji-option,
-  #habit-name,
-  .chart-bar-fill,
-  .theme-toggle {
+  .filter-button,
+  .theme-toggle,
+  footer {
     transition: none;
   }
 
   .habit-card:hover,
   .emoji-option:hover,
   .button:active,
+  .delete-button:active,
   .theme-toggle:active {
     transform: none;
   }
