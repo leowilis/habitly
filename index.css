@@ -163,7 +163,7 @@ header {
 }
 
 .theme-toggle:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -294,6 +294,7 @@ main {
   color: var(--color-on-accent);
   font: inherit;
   font-weight: 600;
+  min-height: var(--size-control);
   cursor: pointer;
   transition:
     background-color var(--transition-base),

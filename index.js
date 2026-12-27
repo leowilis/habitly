@@ -1,5 +1,15 @@
 // Available emojis for new habits.
 const availableEmojis = ['📚', '🏋️', '🧘', '💧', '💻', '🎨', '🎯', '🌱'];
+const emojiLabels = {
+  '📚': 'books',
+  '🏋️': 'exercise',
+  '🧘': 'meditation',
+  '💧': 'water',
+  '💻': 'coding',
+  '🎨': 'art',
+  '🎯': 'goals',
+  '🌱': 'growth',
+};
 let selectedEmoji = availableEmojis[0];
 
 const fallbackQuotes = [
@@ -101,7 +111,7 @@ function applyTheme(theme) {
 
   document.documentElement.dataset.theme = theme;
   themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.setAttribute('aria-label', 'Dark mode');
+  themeToggle.setAttribute('aria-label', 'Toggle dark mode');
 }
 
 // Loads the saved theme preference.
@@ -200,13 +210,25 @@ function calculateWeeklyCompletion() {
 
 // Renders the weekly completion chart.
 function renderWeeklyChart() {
+  const days = getLastSevenDays();
+
+  const chartDescription = days
+    .map((day) => {
+      const fullDayName = new Date(`${day.date}T00:00:00`).toLocaleDateString(
+        'en-US',
+        { weekday: 'long' },
+      );
+
+      return `${fullDayName}: ${day.count} completed habits`;
+    })
+    .join('; ');
+
   weeklyChart.setAttribute('role', 'img');
   weeklyChart.setAttribute(
     'aria-label',
-    'Weekly completion chart showing completed habits for the last seven days.',
+    `Weekly completion chart. ${chartDescription}.`,
   );
 
-  const days = getLastSevenDays();
   const maxCompletion = Math.max(...days.map((day) => day.count), 1);
 
   weeklyChart.innerHTML = days
@@ -360,6 +382,7 @@ function renderEmojiPicker() {
         type="button"
         class="emoji-option"
         data-emoji="${emoji}"
+        aria-label="Select ${emojiLabels[emoji]}"
         aria-pressed="${emoji === selectedEmoji}"
       >
         ${emoji}
@@ -392,6 +415,8 @@ emojiPicker.addEventListener('click', (event) => {
 
   selectedEmoji = button.dataset.emoji;
   renderEmojiPicker();
+
+  emojiPicker.querySelector(`[data-emoji="${selectedEmoji}"]`)?.focus();
 });
 
 // Handle habit filter selection.
@@ -438,6 +463,7 @@ habitForm.addEventListener('submit', (event) => {
 
   habitNameInput.value = '';
   formError.textContent = '';
+  habitNameInput.focus();
 });
 
 // Handle deleting a habit using event delegation.
@@ -452,9 +478,24 @@ habitGrid.addEventListener('click', (event) => {
   const shouldDelete = confirm(`Are you sure want to delete this habit?`);
   if (!shouldDelete) return;
 
+  const nextHabit = habits[habitIndex + 1] ?? habits[habitIndex - 1];
   habits.splice(habitIndex, 1);
   saveHabits();
   renderHabits();
+
+  const nextDeleteButton = nextHabit
+    ? habitGrid.querySelector(`.delete-button[data-id="${nextHabit.id}"]`)
+    : null;
+
+  const firstDeleteButton = habitGrid.querySelector('.delete-button');
+
+  if (nextDeleteButton) {
+    nextDeleteButton.focus();
+  } else if (firstDeleteButton) {
+    firstDeleteButton.focus();
+  } else {
+    habitNameInput.focus();
+  }
 });
 
 habitGrid.addEventListener('click', (event) => {
@@ -475,6 +516,20 @@ habitGrid.addEventListener('click', (event) => {
   }
   saveHabits();
   renderHabits();
+
+  const updatedButton = habitGrid.querySelector(
+    `.complete-button[data-id="${habitId}"]`,
+  );
+
+  if (updatedButton) {
+    updatedButton.focus();
+  } else {
+    const activeFilterButton = habitFilters.querySelector(
+      `[data-filter="${activeFilter}"]`,
+    );
+
+    activeFilterButton?.focus();
+  }
 });
 
 // Updates the summary statistics.
