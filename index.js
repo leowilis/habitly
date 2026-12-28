@@ -101,6 +101,7 @@ const bestStreak = document.getElementById('best-streak');
 const weeklyCompletion = document.getElementById('weekly-completion');
 const weeklyChart = document.getElementById('weekly-chart');
 const themeToggle = document.getElementById('theme-toggle');
+const currentDate = document.querySelector('header time');
 
 // Theme configuration.
 const THEME_STORAGE_KEY = 'habitly-theme';
@@ -158,6 +159,19 @@ function escapeHTML(value) {
 // Returns today's date in YYYY-MM-DD format.
 function getTodayDate() {
   return new Date().toLocaleDateString('en-CA');
+}
+
+// Updates the header with the current local date.
+function updateCurrentDate() {
+  const today = new Date();
+
+  currentDate.dateTime = getTodayDate();
+  currentDate.textContent = today.toLocaleDateString('en-US', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 }
 
 // Returns a date from a specified number of days ago.
@@ -392,6 +406,7 @@ function renderEmojiPicker() {
     .join('');
 }
 initializeTheme();
+updateCurrentDate();
 loadHabits();
 updateFilterButtons();
 renderHabits();

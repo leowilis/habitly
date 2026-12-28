@@ -16,6 +16,9 @@
   --color-placeholder: #94a3b8;
   --color-header-text: #ffffff;
   --color-on-accent: #ffffff;
+  --color-header-border: rgb(255 255 255 / 30%);
+  --color-header-border-hover: rgb(255 255 255 / 60%);
+  --color-header-hover: rgb(255 255 255 / 10%);
 
   /* Border and status */
   --color-border: #cbd5e1;
@@ -142,7 +145,7 @@ header {
   width: var(--size-control);
   height: var(--size-control);
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 30%);
+  border: 1px solid var(--color-header-border);
   border-radius: 50%;
   background-color: transparent;
   color: var(--color-header-text);
@@ -154,8 +157,8 @@ header {
 }
 
 .theme-toggle:hover {
-  border-color: rgb(255 255 255 / 60%);
-  background-color: rgb(255 255 255 / 10%);
+  border-color: var(--color-header-border-hover);
+  background-color: var(--color-header-hover);
 }
 
 .theme-toggle:active {
